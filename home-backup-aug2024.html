@@ -1,0 +1,663 @@
+<!DOCTYPE html><html class="no-js" lang="/el">
+
+        <meta charset="UTF-8">
+
+        <title>Ζωή Δ. Τσάκου - Χειρούργος Οδοντίατρος</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="ΚΑΤΑΣΚΕΥΗ-ΔΙΑΧΕΙΡΗΣΗ ARCHITECHT" />
+        <meta name="keywords" content="λεξεις κλειδια" />
+        <link rel="shortcut icon" href="/favicon.ico">
+
+        
+        <link rel="alternate" href="home.html" hreflang="/el" />
+
+                <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,600,300&amp;family=Roboto+Slab:700&amp;subset=greek" rel="stylesheet">
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/main.css" media="screen" />
+        <link rel="stylesheet" href="css/template.css" media="screen" />
+        <link rel="stylesheet" href="css/extras.css" media="screen" />
+        <script src="css/js/appblocks.min.js"></script>   
+        
+                <script>
+            var galinks = ['architecht',  location.hostname.indexOf('www.') == 0 ? location.hostname.substr(4) : location.hostname];
+            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+                    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+                m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+            })(window,document,'script','css/js/analytics.js','ga');
+            ga('create', 'UA-10296950-1', 'auto', {allowLinker: true});
+            ga('require', 'linker');
+            ga('linker:autoLink', galinks);
+            ga('send', 'pageview');
+        </script>
+                
+        <script>
+            var templatePath = "css";
+        </script>
+
+        
+        <!-- <script>
+            _atrk_opts = { atrk_acct:"+cqim1akGFL1vg", domain:"arhcitecht" ,dynamic: true};
+            (function() { var as = document.createElement('script'); as.type = 'text/javascript'; as.async = true; as.src = "https://d31qbv1cthcecs.cloudfront.net/atrk.js"; var s = document.getElementsByTagName('script')[0];s.parentNode.insertBefore(as, s); })();
+        </script> -->
+        <!-- <noscript><img src="https://d5nxst8fruw4z.cloudfront.net/atrk.gif?account=+cqim1akGFL1vg" class="no-display" height="1" width="1" alt="noscript image for google" /></noscript> -->
+
+<style>
+* {box-sizing: border-box;}
+
+.img-comp-container {
+  position: relative;
+  height: 200px; /*should be the same height as the images*/
+}
+
+.img-comp-img {
+  position: absolute;
+  width: auto;
+  height: auto;
+  overflow:hidden;
+}
+
+.img-comp-img img {
+  display:block;
+  vertical-align:middle;
+}
+
+.img-comp-slider {
+  position: absolute;
+  z-index:9;
+  cursor: ew-resize;
+  /*set the appearance of the slider:*/
+  width: 40px;
+  height: 40px;
+  background-color: #2196F3;
+  opacity: 0.7;
+  border-radius: 50%;
+}
+</style>
+<script>
+function initComparisons() {
+  var x, i;
+  /*find all elements with an "overlay" class:*/
+  x = document.getElementsByClassName("img-comp-overlay");
+  for (i = 0; i < x.length; i++) {
+    /*once for each "overlay" element:
+    pass the "overlay" element as a parameter when executing the compareImages function:*/
+    compareImages(x[i]);
+  }
+  function compareImages(img) {
+    var slider, img, clicked = 0, w, h;
+    /*get the width and height of the img element*/
+    w = img.offsetWidth;
+    h = img.offsetHeight;
+    /*set the width of the img element to 50%:*/
+    img.style.width = (w / 2) + "px";
+    /*create slider:*/
+    slider = document.createElement("DIV");
+    slider.setAttribute("class", "img-comp-slider");
+    /*insert slider*/
+    img.parentElement.insertBefore(slider, img);
+    /*position the slider in the middle:*/
+    slider.style.top = (h / 2) - (slider.offsetHeight / 2) + "px";
+    slider.style.left = (w / 2) - (slider.offsetWidth / 2) + "px";
+    /*execute a function when the mouse button is pressed:*/
+    slider.addEventListener("mousedown", slideReady);
+    /*and another function when the mouse button is released:*/
+    window.addEventListener("mouseup", slideFinish);
+    /*or touched (for touch screens:*/
+    slider.addEventListener("touchstart", slideReady);
+    /*and released (for touch screens:*/
+    window.addEventListener("touchend", slideFinish);
+    function slideReady(e) {
+      /*prevent any other actions that may occur when moving over the image:*/
+      e.preventDefault();
+      /*the slider is now clicked and ready to move:*/
+      clicked = 1;
+      /*execute a function when the slider is moved:*/
+      window.addEventListener("mousemove", slideMove);
+      window.addEventListener("touchmove", slideMove);
+    }
+    function slideFinish() {
+      /*the slider is no longer clicked:*/
+      clicked = 0;
+    }
+    function slideMove(e) {
+      var pos;
+      /*if the slider is no longer clicked, exit this function:*/
+      if (clicked == 0) return false;
+      /*get the cursor's x position:*/
+      pos = getCursorPos(e)
+      /*prevent the slider from being positioned outside the image:*/
+      if (pos < 0) pos = 0;
+      if (pos > w) pos = w;
+      /*execute a function that will resize the overlay image according to the cursor:*/
+      slide(pos);
+    }
+    function getCursorPos(e) {
+      var a, x = 0;
+      e = (e.changedTouches) ? e.changedTouches[0] : e;
+      /*get the x positions of the image:*/
+      a = img.getBoundingClientRect();
+      /*calculate the cursor's x coordinate, relative to the image:*/
+      x = e.pageX - a.left;
+      /*consider any page scrolling:*/
+      x = x - window.pageXOffset;
+      return x;
+    }
+    function slide(x) {
+      /*resize the image:*/
+      img.style.width = x + "px";
+      /*position the slider:*/
+      slider.style.left = img.offsetWidth - (slider.offsetWidth / 2) + "px";
+    }
+  }
+}
+</script>        
+    </head>
+
+        <body class="home" style="">
+
+        <p class="language hidden">
+            el<br>0        </p>
+
+      
+<header>
+
+  
+    <div id="header-top">
+    <div class="container">
+      <div class="row">
+        
+
+
+<nav class="navbar navbar-expand-lg navbar-light" id="main-nav">
+
+		<a id="logo" class="navbar-brand" itemscope itemtype="http://schema.org/ImageObject" href="http://architecht.ddns.net:442/zoe/home.html">
+		<meta itemprop="contentUrl" content="images/logo-zt.png">
+		<meta itemprop="name" content="Οδοντιατρικές Υπηρεσίες">
+<img src="images/logo-zt.png" alt="Ζωή Τσάκου" style="width:100%"></a>
+<div style="width:70%;text-align:right;"><a href="https://vouchers.gov.gr/dentistpass"> 
+<img src="images/dentpass.png"></a></a>
+
+	<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavContent" aria-controls="mainNavContent" aria-expanded="false" aria-label="Toggle navigation">
+		<span class="fas fa-bars"></span>
+	</button>
+
+	
+</nav>
+      </div>
+    </div>
+  </div>
+
+  <div id="header-middle">
+    <div class="container-fluid">
+      <div class="row">
+      </div>
+    </div>
+  </div>
+
+    <div id="header-bottom">
+    <div class="container-fluid">
+              <div class="row">
+      
+        
+    <div id="main-slideshow" class="carousel slide carousel-fade col-12" data-ride="carousel">
+        <div class="carousel-indicators">
+        <span data-target="#main-slideshow" data-slide-to="0" class="active"></span><span data-target="#main-slideshow" data-slide-to="1" class=""></span><span data-target="#main-slideshow" data-slide-to="2" class=""></span><span data-target="#main-slideshow" data-slide-to="3" class=""></span>        </div>
+
+<div class="carousel-inner row">
+<div class="carousel-item active" style="max-height: 909px;"><img src="images/topslides/zslide00.jpg" alt="Slideshow image"></div>
+<div class="carousel-item" style="max-height: 1050px;"><img src="images/topslides/zslide01.jpg" alt="Slideshow image"></div>
+<div class="carousel-item" style="max-height: 1050px;"><img src="images/topslides/zslide02.jpg" alt="Slideshow image"></div>
+<div class="carousel-item" style="max-height: 1050px;"><img src="images/topslides/zslide03.jpg" alt="Slideshow image"></div>
+<div class="carousel-item" style="max-height: 1050px;"><img src="images/topslides/zslide04.jpg" alt="Slideshow image"></div> 
+<div class="carousel-item" style="max-height: 1050px;"><img src="images/topslides/zslide05.jpg" alt="Slideshow image"></div> 
+</div>
+
+                    <a class="carousel-control-prev" href="#main-slideshow" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#main-slideshow" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+            
+    </div>
+      </div>
+    </div>
+  </div>
+          <!-- Color -->
+      <link rel="stylesheet" href="css/colors/color.css" media="screen" />
+      <script type="text/javascript" src="css/colors/color.js"></script>
+          
+    <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous" src="css/js/sdk.js#xfbml=1&version=v4.0&appId=718602401937660&autoLogAppEvents=1"></script> 
+    
+</header>
+<main>
+<div id="home-content" class="container">
+<div id="premium-text" class="row">
+<div class="col-md-12">
+<div class="row">
+<div class="col-md-2">
+<td style="text-align:center">
+<img src="images/zunder-con.png" align="left" width="110%"></a></span><br>
+<h6><u>Αριθμός έκδοσης: 4.34</u><br>
+<br>
+Σελίδα υπο-κατασκευή, σύντομα κοντά σας</h6>
+<span style="font-size:15px">
+Κατασκευή & Διαχείριση:<br> 
+Δημήτρης Ραξιώνης, <br>
+Βασίλης Τσάκος <br></span>
+</td>&nbsp;</div>
+<div class="col-md-8">
+<table border="0" cellpadding="0" cellspacing="0" style="width:100%">
+<tbody>
+<tr>
+<td style="text-align:center">
+<span style="color:#54a0ff"><span style="font-size:48px"><img src="images/test-portrait.jpg" style="width:30%"><h3>Ζωή Δ. Τσάκου</h3></span></span>
+</tr>
+<tr>
+<td style="text-align:justify"><span style="font-size:20px">Η οδοντίατρος γεννήθηκε και μεγάλωσε στο Βερολίνο Γερμανίας. Το 1995 αποφοίτησε από  την δευτεροβάθμια εκπαίδευση της ίδιας πόλης και εισήχθη στην Οδοντιατρική Σχολή ' FREIE UNIVERSITÄT BERLIN' . Το 2000 ολοκλήρωσε τις σπουδές της με βαθμό «  Λίαν Καλώς» και στη συνέχεια εργάστηκε  ως οδοντίατρος σε ιδιωτηκό  πολυϊατρείο για 4 χρόνια αποκτώντας κλινική εργασιακή εμπειρία σε απαιτητικές εργασιακά συνθήκες. Παράλληλα , συνεχίζει τη διά βίου μάθηση την οποία θεωρεί ακράδαντα ως απολύτως απαραίτητη για κάθε επιστήμονα, με παρακολούθηση πλήθους σεμιναρίων στο αντικείμενο της αισθητικής και προσθετικής οδοντιατρικής.
+Από το 2004 ιδιωτεύει στο ιατρείο της στην Ξάνθη. 
+Το ιδιαίτερο ενδιαφέρον της για την αισθητική οδοντιατρική και τα εμφυτεύματα την οδηγούν στην απόκτηση κλινικής εξειδίκευσης σε αυτούς τους τομείς,
+παρακουλουθώντας θεραπείες ασθενών σε ιδιωτικό ιατρείο γναθοχειρουργών  στο Βερολίνο .<br>
+</tr>
+</td>&nbsp;</div>
+</tbody>
+</table>
+</div>
+
+<div class="col-md-2"><img src="images/right-vertical.png" align="right" style="width:60%"></div>
+</div>
+
+<table border="0" cellpadding="0" cellspacing="0" style="width:100%">
+	<tbody>
+		<tr>
+			<td>
+			<div class="row">
+			<div class="col-md-1">&nbsp;</div>
+
+			<div class="col-md-3">
+			<table border="0" cellpadding="0" cellspacing="0" style="width:100%">
+				<tbody>
+					<tr>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td style="text-align:center"><span style="font-size:20px">
+<span style="color:#54a0ff"><strong>Πλήρες εξοπλισμένο ιατρείο</strong></span></span><br>
+<img src="images/techslides/techslides700.gif">
+<p>Ειμαστε σε θέση να καλύψουμε κάθε ανάγκη όπως και γναθοχειρουργικά περιστατικά που εκτελούνται από την ίδια την ιατρό πάντα</p>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			<div class="col-md-4">
+			<table border="0" cellpadding="0" cellspacing="0" style="width:0%">
+				<tbody>
+					<tr>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td style="text-align:center"><span style="font-size:20px">
+						<span style="color:#54a0ff"><strong></strong></span></span><br />
+						<span style="font-size:16px"></span></td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			<div class="col-md-3">
+			<table border="0" cellpadding="0" cellspacing="0" style="width:100%">
+				<tbody>
+					<tr>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+
+
+
+						<td style="text-align:center"><span style="font-size:20px">
+						<span style="color:#54a0ff"><strong><span style="font-size:20px">Αντιμετωπιση κάθε αναγκης</span></strong></span>
+						
+
+
+					</tr>
+					
+
+<td>
+<div class="img-comp-container">
+<div class="img-comp-img">
+<img src="images/before.png" width="400" height="300">
+</div>
+<div class="img-comp-img img-comp-overlay">
+<img src="images/after.png" width="400" height="300">
+</div>
+</div><br>
+<br>
+<br>
+<br>
+<span style="font-size:16px">Περίπτωση ασθενους με ..... και ...., μετακινήστε την μπλε βούλα δεξια-αριστερα για να δειτε το πριν και το μετα</span>
+</td>
+</td>
+					</tr>
+
+				</tbody>
+			</table>
+			</div>
+
+			<div class="col-md-1">&nbsp;</div>
+			</div>
+			</td>
+		</tr>
+		<tr>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td>
+			<div class="row">
+			<div class="col-md-2">&nbsp;</div>
+
+			<div class="col-md-8">
+			<table border="0" cellpadding="0" cellspacing="0" style="width:100%">
+				<tbody>
+					<tr>
+						<td>
+						<hr />
+						<p>&nbsp;</p>
+						</td>
+					</tr>
+					<tr>
+						<td style="text-align:center"><span style="font-size:18px">
+
+
+						<br />
+						
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+			<div class="col-md-2">&nbsp;</div>
+			</div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+                        </div>
+                    </div>                                
+                            
+<div id="exclusiveURLs" class="row">
+<div class="exclusive-url bigUrl">
+<div class="exclusive-url-inner">
+<a href="http://architecht.ddns.net:442/services.html"
+class="url-head" style="background-image: url(images/servbg.png)">
+<img src="" alt="ΥΠΗΡΕΣΙΕΣ" title="ΥΠΗΡΕΣΙΕΣ" class="figure-img img-fluid">
+</a>
+<div class="contents-wrapper">
+<div class="contents">
+<a class="url-title" href="http://architecht.ddns.net:442/services.html" title="ΥΠΗΡΕΣΙΕΣ " >
+<h4> ΥΠΗΡΕΣΙΕΣ  </h4></a>
+<p class="url-contents">Στο ιατρείο μας που βρίσκεται στην οδό Σμύρνης 3-5 παρέχουμε κάθε είδους υπηρεσία από την ολοκληρωμένη αισθητική οδοντιατρική, 
+λεύκανση, εφαρμογές laser μέχρι εμφυτεύματα, στεφάνες και γέφυρες, επίσης αντιμετωπίζουμε κάθε πρόβλημα που χρειάζεται χειρουργική προσέγγιση όπως η αφαίρεση 
+φρονιμίτη και έγκλειστων δοντιών, κύστες, ακροριζεκτομή κ.α.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="expo">
+<div class="exclusive-url expoUrl shown">
+<div class="exclusive-url-inner">
+<a href="http://architecht.ddns.net:442/services.html" 
+class="url-head" style="background-image: url(images/zemfiteumata.png)">
+<img src="images/zemfiteumata.png" alt="Εμφυτεύματα " title="Εμφυτεύματα" class="figure-img img-fluid"></a>
+<div class="contents-wrapper">
+<div class="contents">
+<a class="url-title" href="http://architecht.ddns.net:442/services.html" title="Εμφυτεύματα" >
+<h3> Οδοντιατρικά Εμφυτεύματα </h3></a><p class="url-contents">Τόσο στη χειρουργική όσο και στην προσθετική φάση της αποκατάστασης με εμφυτεύματα έχουν αποτέλεσμα την οστεοενσωμάτωση των εμφυτευμάτων και την τέλεια αισθητική. Ο ακτινογραφικός έλεγχος από έναν εξειδικευμένο επαγγελματία είναι πρωταρχικής σημασίας για την επιτυχία της θεραπείας.</p>
+<a href="http://architecht.ddns.net:442/services.html" title="Εμφυτεύματα" class="url btn button"> ΠΕΡΙΣΣΟΤΕΡΑ</a>
+</div>
+</div>
+</div>
+</div>
+<div class="exclusive-url expoUrl shown">
+<div class="exclusive-url-inner">
+<a href="http://architecht.ddns.net:442/services.html" 
+class="url-head" style="background-image: url(images/zaisthitiki.png)">
+<img src="images/zaisthitiki.png" alt="Αισθητική Οδοντιατρική" title="Αισθητική Οδοντιατρική" class="figure-img img-fluid"></a>
+<div class="contents-wrapper">
+<div class="contents">
+<a class="url-title" href="http://architecht.ddns.net:442/services.html" title="Αισθητική Οδοντιατρική" >
+<h3> Αισθητική Οδοντιατρική </h3></a>
+<p class="url-contents">Η βελτίωση ενός υγιούς χαμόγελου αποφασίζεται από κοινού με τον οδοντίατρο και είναι προσαρμοσμένο στις ανάγκες και τις αισθητικές απαιτήσεις του καθενός και επιτυγχάνεται με τη βοήθεια οδοντιατρικών θεραπειών όπως η λεύκανση, οι όψεις πορσελάνης, οι ολοκεραμικές στεφάνες, τα εμφυτεύματα, η παλστικη χειρουργική του περιοδοντίου.</p>
+<a href="http://architecht.ddns.net:442/services.html" title="Αισθητική Οδοντιατρική" 
+class="url btn button" >
+ΠΕΡΙΣΣΟΤΕΡΑ</a>
+</div>
+</div>
+</div>
+</div>
+<div class="exclusive-url expoUrl shown">
+<div class="exclusive-url-inner">
+<a href="http://architecht.ddns.net:442/services.html" 
+class="url-head" style="background-image: url(images/zprosthetiki.png)">
+<img src="images/zprosthetiki.png" alt="Προσθετική" title="Προσθετική" class="figure-img img-fluid"></a>
+<div class="contents-wrapper">
+<div class="contents">
+<a class="url-title" href="http://architecht.ddns.net:442/services.html" title="Προσθετική" >
+<h3> Προσθετική </h3></a>
+<p class="url-contents"> Προσθετικές επεμβάσεις υψηλού επιπέδου που έχουν να κάνουν με στεφάνες, γέφυρες. κεραμικές όψεις ή οδοντοστοιχίες καλύπτουν κάθε ανάγκη για την αποκατάσταση των ελλειπόντων φυσικών δοντιών ώστε να επανέλθουν σε λειτουργία, σαν να μην χάθηκαν πότε τα φυσικά δόντια θα έχουμε πλέον μια πληρη οδοντοστοιχία.</p>
+<a href="http://architecht.ddns.net:442/services.html" title="Προσθετική" 
+class="url btn button" >
+ΠΕΡΙΣΣΟΤΕΡΑ</a>
+</div>
+</div>
+</div>
+</div>
+<div class="exclusive-url expoUrl shown">
+<div class="exclusive-url-inner">
+<a href="http://architecht.ddns.net:442/services.html" 
+class="url-head" style="background-image: url(images/zkatharismos.jpg)">
+<img src="images/zkatharismos.jpg" alt="Καθαρισμός" title="Καθαρισμός δοντιών" class="figure-img img-fluid">
+</a>
+<div class="contents-wrapper">
+<div class="contents">
+<a class="url-title" href="http://architecht.ddns.net:442/services.html" title="Καθαρισμός δοντιών" >
+<h3> Καθαρισμός δοντιών </h3>
+</a>
+<p class="url-contents">Ο καθαρισμός των δοντιών σε τακτά χρονικά διαστήματα είναι σημαντικός για δύο λόγους: πρώτον, ο οδοντίατρός σας είναι εκπαιδευμένος να καθαρίσει τα δόντια σας με τρόπο που δεν μπορείτε να το κάνετε μόνοι σας και δεύτερον, στους τακτικούς καθαρισμούς έχει την ευκαιρία να διαπιστώσει τυχόν βλάβες σε αρχόμενο στάδιο.</p>
+<a href="http://architecht.ddns.net:442/services.html" title="Laser Εφαρμογές" 
+class="url btn button" >
+ΠΕΡΙΣΣΟΤΕΡΑ</a>
+</div>
+</div>
+</div>
+</div>
+<div class="exclusive-url expoUrl">
+<div class="exclusive-url-inner">
+<a href="http://architecht.ddns.net:442/services.html" 
+class="url-head" style="background-image: url(images/zlaser.png)">
+<img src="images/zlaser.png" alt="Laser Εφαρμογές" title="Laser Εφαρμογές" class="figure-img img-fluid"></a>
+<div class="contents-wrapper">
+<div class="contents">
+<a class="url-title" href="http://architecht.ddns.net:442/services.html" title="Laser Εφαρμογές" >
+<h3> Laser Εφαρμογές </h3>
+</a>
+<p class="url-contents">Οι θεραπείες με Laser είναι ανώδυνες και δεν χρειάζονται αναισθησία, ο ασθενής δεν έχει πόνο ή οίδημα μετά τη θεραπεία και η αιμορραγία είναι ελάχιστη κατά την διάρκεια των επεμβάσεων σε μαλακούς ιστούς με την δυνατότητα επιλεκτικής αφαίρεσης ιστών χωρίς επίδραση στο υπόστρωμα ο  χρόνος επούλωσης είναι επιπλέον χαρακτηριστικά της χρήσεις laser.</p>
+<a href="http://architecht.ddns.net:442/services.html" title="Laser Εφαρμογές" 
+class="url btn button" >
+ΠΕΡΙΣΣΟΤΕΡΑ</a>
+</div>
+</div>
+</div>
+</div>
+<div class="exclusive-url expoUrl">
+<div class="exclusive-url-inner">
+<a href="http://architecht.ddns.net:442/services.html" 
+class="url-head" style="background-image: url(images/zemfiteumata.png)">
+<img src="images/zemfiteumata.png" alt="Χειρουργική στόματος" title="Χειρουργική στόματος" class="figure-img img-fluid">
+</a>
+<div class="contents-wrapper">
+<div class="contents">
+<a class="url-title" href="http://architecht.ddns.net:442/services.html" title="Χειρουργική στόματος" >
+<h3> Χειρουργική στόματος </h3>
+</a>
+<p class="url-contents">Εξαγωγή έγκλειστων, φρονιμίτων, αφαίρεση κυστών...</p>
+<a href="http://architecht.ddns.net:442/services.html" title="Χειρουργική στόματος" 
+class="url btn button" >
+ΠΕΡΙΣΣΟΤΕΡΑ</a>
+</div>
+</div>
+</div>
+</div>
+<div class="exclusive-url expoUrl">
+<div class="exclusive-url-inner">
+<a href="http://architecht.ddns.net:442/services.html" 
+class="url-head" style="background-image: url(images/zemfiteumata.png)">
+<img src="images/zemfiteumata.png" alt="Ενδοδοντία" title="Ενδοδοντία" class="figure-img img-fluid">
+</a>
+<div class="contents-wrapper">
+<div class="contents">
+<a class="url-title" href="http://architecht.ddns.net:442/services.html" title="Ενδοδοντία" >
+<h3> Ενδοδοντία </h3>
+</a>
+<p class="url-contents">Ενδοδοντία κείμενο...</p>
+<a href="http://architecht.ddns.net:442/services.html" title="Ενδοδοντία" 
+class="url btn button" >
+ΠΕΡΙΣΣΟΤΕΡΑ</a>
+</div>
+</div>
+</div>
+</div>
+<div class="exclusive-url expoUrl">
+<div class="exclusive-url-inner">
+<a href="http://architecht.ddns.net:442/services.html" 
+class="url-head" style="background-image: url(images/zemfiteumata.png)">
+<img src="images/zemfiteumata.png" alt="Περιοδοντολογία" title="Περιοδοντολογία" class="figure-img img-fluid">
+</a>
+<div class="contents-wrapper">
+<div class="contents">
+<a class="url-title" href="http://architecht.ddns.net:442/services.html" title="Περιοδοντολογία" >
+<h3> Περιοδοντολογία </h3>
+</a>
+<p class="url-contents">Περιοδοντολογία κείμενο...</p>
+<a href="http://architecht.ddns.net:442/services.html" title="Περιοδοντολογία" 
+class="url btn button" >
+ΠΕΡΙΣΣΟΤΕΡΑ</a>
+</div>
+</div>
+</div>
+</div>
+<a href="#" class="next"><svg class="svg-inline--fa fa-chevron-right" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-right" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" data-fa-i2svg=""><path fill="currentColor" d="M96 480c-8.188 0-16.38-3.125-22.62-9.375c-12.5-12.5-12.5-32.75 0-45.25L242.8 256L73.38 86.63c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l192 192c12.5 12.5 12.5 32.75 0 45.25l-192 192C112.4 476.9 104.2 480 96 480z"></path></svg><!-- <i class="fa fa-chevron-right"></i> Font Awesome fontawesome.com --></a> 
+<a href="#" class="prev"><svg class="svg-inline--fa fa-chevron-left" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-left" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" data-fa-i2svg=""><path fill="currentColor" d="M224 480c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25l192-192c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25L77.25 256l169.4 169.4c12.5 12.5 12.5 32.75 0 45.25C240.4 476.9 232.2 480 224 480z"></path></svg><!-- <i class="fa fa-chevron-left"></i> Font Awesome fontawesome.com --></a>
+</div>
+</div>
+</div>
+</main>
+<div id="move-top">
+<svg class="svg-inline--fa fa-chevron-up" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-up" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" d="M416 352c-8.188 0-16.38-3.125-22.62-9.375L224 173.3l-169.4 169.4c-12.5 12.5-32.75 12.5-45.25 0s-12.5-32.75 0-45.25l192-192c12.5-12.5 32.75-12.5 45.25 0l192 192c12.5 12.5 12.5 32.75 0 45.25C432.4 348.9 424.2 352 416 352z"></path></svg>
+<!-- <span class="fas fa-chevron-up"></span> Font Awesome fontawesome.com -->
+</div> 
+<footer id="footer" style="z-index: -1;">
+<div class="container-fluid">
+<div id="top-footer" class="row">  
+<h1 id="page-title">Που θα μας βρείτε: </h1>
+</ul>
+</div>
+<div class="top-container">
+<span class="contact-info-section">
+<span><img src="images/tel-icon.png" </span><a href="tel:2541083884">25410 83884</a>
+<span class="contact-info-section">
+<span><img src="images/map-icon.png" </span><a href="https://goo.gl/maps/gVDbHQ83pMTsGSMN7">Σμύρνης 3-5, Ξάνθη
+</span>
+</div>
+<br>
+<h4 id="page-title"><p align="center">  Στο εμπορικό κέντρο Cosmos Center στον πρώτο όροφο (απο την μεγάλη σκάλα αριστερά)</p></h4>      
+<div id="home-map" class="map-holder" itemscope itemtype="http://schema.org/Map"
+                data-address="Οδοντιατρικες υπηρεσιες"
+                data-coords="41.13692, 24.88873"
+                data-zoom="20">
+<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d531.1956457736914!2d24.888355336815632!3d41.1367886916533!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14ac2d1acf1c811b%3A0xa9a50a27098962fd!2zzpbPic6uIM6kz4POrM66zr_PhQ!5e0!3m2!1sen!2sgr!4v1684827863997!5m2!1sen!2sgr" width="800" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div> 
+<div class="top-container">
+<ul class="social-container col-md"> 
+<div id="bottom-footer" class="row">
+</ul>         
+</div>
+<a href="http://linnky/">
+<img class="img-fluid" src="architecht-logo.png" alt="ARCHITECHT"/>
+<br>
+2024©All rights reserved
+</a>
+</div>
+</div>
+</div>
+</footer>
+        
+        <div id="cookie-notice">
+            <p>Αυτός ο ιστότοπος χρησιμοποιεί cookies για να βελτιώσει την εμπειρία του χρήστη. Με τη χρήση του ιστοτόπου, συμφωνείτε με την χρήση των cookies.</p>
+            <button id="cookies-agree">Συμφωνώ</button>
+        </div>
+        
+<script>
+    var headerText = '';
+            var headerText = JSON.parse('{"phone":"25410","address":"Δαγκλη και Σμύρνης"}');
+        var templatePath = "/css";
+    var domain = "4ty.gr";
+    var lang = "el";
+    var merchant = {
+        lat: 41.13692, 
+        lng: 24.88873,
+        eponymia: "Επωνυμια ιατρειου",
+        address: "Διευθυνση",
+        phones: "τηλ"
+    };
+    var contact = {
+        displayMsg: "false"
+    };
+    var trans = {
+        tel: "Τηλ."
+    };
+    var ads = new Array();
+</script>
+
+<script type="text/javascript" src="css/js/jquery-3.3.1.js"></script>
+<script type="text/javascript" src="css/js/popper.js"></script>
+<script type="text/javascript" src="css/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="css/js/solid.js"></script>
+<script type="text/javascript" src="css/js/brands.js"></script>
+<script type="text/javascript" src="css/js/fontawesome.js"></script>
+<script type="text/javascript" src="css/js/particles.js"></script>
+<script type="text/javascript" src="css/js/main.js"></script>
+
+<script src="css/js/scripts.js"></script>
+<script src="css/js/cookies.js" defer></script>
+
+        <link rel="stylesheet" href="css/extras_bs4.css" media="screen" />
+        <script src="css/extras_bs4.js" defer></script>
+
+<script>
+/*Execute a function that will execute an image compare function for each element with the img-comp-overlay class:*/
+initComparisons();
+</script>
+
+
+    </body>
+    <!-- Main Body --------------------------------------------------------------------- -->
+
+<div class="top-container">
+<ul class="social-container col-md"> 
+<div id="bottom-footer" class="row">
+
+ 
